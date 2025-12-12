@@ -105,3 +105,52 @@ window.addEventListener('load', () => {
     }
 });
 
+// 히어로 슬라이더 기능
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slider .slide');
+const dots = document.querySelectorAll('.slider-dots .dot');
+const totalSlides = slides.length;
+
+function showSlide(index) {
+    // 모든 슬라이드 비활성화
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    // 현재 슬라이드 활성화
+    if (slides[index]) {
+        slides[index].classList.add('active');
+    }
+    if (dots[index]) {
+        dots[index].classList.add('active');
+    }
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    showSlide(currentSlide);
+}
+
+// 자동 슬라이드 (2초마다)
+let slideInterval = setInterval(nextSlide, 2000);
+
+// 도트 클릭 이벤트
+dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+        currentSlide = index;
+        showSlide(currentSlide);
+        // 자동 슬라이드 재시작
+        clearInterval(slideInterval);
+        slideInterval = setInterval(nextSlide, 2000);
+    });
+});
+
+// 마우스 호버 시 자동 슬라이드 일시 정지
+const heroSection = document.querySelector('.hero');
+heroSection.addEventListener('mouseenter', () => {
+    clearInterval(slideInterval);
+});
+
+heroSection.addEventListener('mouseleave', () => {
+    slideInterval = setInterval(nextSlide, 2000);
+});
+
