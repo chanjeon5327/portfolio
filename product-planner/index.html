@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>상품기획 & 홍보 산출 프로그램 · 20단계 위저드</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">CM</span>
+        <div class="brand-text">
+          <strong>클릭메이트 셀럽 방송 기획</strong>
+          <span>절차에 따른 상품기획 &amp; 홍보이미지/동영상 산출 프로그램</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="projectLabel" class="project-label"></span>
+        <button id="resetBtn" class="btn btn-ghost btn-sm" type="button">새 프로젝트로 초기화</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav id="stepList" class="step-list" aria-label="20단계 목록"></nav>
+
+    <section class="step-panel">
+      <div class="step-panel-head">
+        <span id="stepSource" class="step-source"></span>
+        <h1 id="stepTitle"></h1>
+        <p id="stepGuide" class="step-guide"></p>
+      </div>
+
+      <form id="stepForm" class="step-form"></form>
+
+      <div id="fileSection" class="file-section" hidden>
+        <label id="fileLabel" class="file-label" for="fileInput"></label>
+        <input type="file" id="fileInput" multiple />
+        <ul id="fileList" class="file-list"></ul>
+      </div>
+
+      <div id="checkpointSection" class="checkpoint-section" hidden>
+        <div class="checkpoint-box">
+          <p id="checkpointText"></p>
+          <button id="checkpointBtn" class="btn btn-outline" type="button"></button>
+        </div>
+      </div>
+
+      <div class="step-panel-foot">
+        <button id="prevBtn" class="btn btn-ghost" type="button">이전 단계</button>
+        <span id="validationHint" class="validation-hint"></span>
+        <button id="completeBtn" class="btn btn-primary" type="button">완료</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="steps.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
